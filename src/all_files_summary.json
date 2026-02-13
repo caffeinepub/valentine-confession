@@ -1,0 +1,14 @@
+{
+  "backend/main.mo": "Minimal Motoko actor with no methods.",
+  "feature_evidence.json": "Feature evidence report mapping frontend files to Valentine UI, interaction flow, branching logic, and sound toggle requirements.",
+  "frontend-file-summaries.txt": "Prewritten summaries describing the purpose of main React files, Tailwind config, and HTML entrypoint.",
+  "frontend/index.css": "Tailwind base and custom CSS variables plus full app styling including gradient background, interactive shape states, option buttons, and font setup.",
+  "frontend/index.html": "HTML entrypoint loading Patrick Hand font and mounting the React app.",
+  "frontend/src/App.tsx": "React component implementing the interactive Valentine flow with step-based text, branching options, visual state changes, and YouTube music toggle.",
+  "frontend/src/hooks/useActor.ts": "Hook creating and refreshing a backend actor based on Internet Identity using react-query.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Context and hooks for Internet Identity authentication, managing login, stored identities, and status.",
+  "frontend/src/index.css": "Tailwind setup, Patrick Hand font import, theme variables, and detailed UI styles for layout, shape states, and buttons.",
+  "frontend/src/main.tsx": "React entrypoint wiring QueryClient, InternetIdentityProvider, global CSS, and rendering App.",
+  "frontend/tailwind.config.js": "Tailwind configuration enabling dark mode, custom fonts, OKLCH-based color palette, animations, and plugins for typography, container queries, and animations.",
+  "project_state.json": "JSON describing the project's versioned state, existing Valentine UI features, architecture notes, and a pending feature request for the interactive HTML experience."
+}

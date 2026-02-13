@@ -1,0 +1,137 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Valentine Confession single-page interactive React experience",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build the single-page Valentine Confession layout with centered interactive shape, options area, and fixed right-side sound toggle.",
+      "acceptanceCriteria": [
+        "On load, the page fills the viewport and centers the interactive shape horizontally and vertically against a dark multi-stop gradient background.",
+        "The interactive shape initially displays the text \"hey lokkhi\".",
+        "An empty options area is visible below the shape (no buttons until the flow reaches the question step).",
+        "A circular sound toggle button appears fixed on the right side, vertically centered."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page React view that renders: (1) full-viewport container with dark multi-stop gradient background, (2) centered interactive shape with initial text \"hey lokkhi\", (3) an options container below (initially empty), and (4) a fixed-position sound toggle on the right centered vertically."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Ensure the app renders the new single-page App component and its global styles import remains intact for the single-page experience (no additional pages/routes)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global styling entry point for Tailwind layers and any minimal global base styles needed to support the full-viewport single-page layout and consistent typography."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement click-through message flow with step counter and state-based styling transitions (default, red, deep-red) including border-radius changes.",
+      "acceptanceCriteria": [
+        "Each click on the shape advances the flow from step 1 through step 5.",
+        "Step 1 sets the text to \"I've known you for a while as a friend and as a lover and I've been thankful ever since\" and makes the shape rounded-rectangle (border radius ~20px).",
+        "Step 2 sets the text to \"and never have I ever loved and wanted someone more than you nor I ever will, you're the best thing that happened to me and I'll never get tired of saying that\" and applies a brighter red/pink highlight style (equivalent of .state-red).",
+        "Step 3 sets the text to \"I don't know much about valentine I didn't know when to ask I thought I had to ask at 10 February or something lol. I love you so much so my dumbass was waiting for the perfect moment\" and applies a deeper red style and rounded-rectangle (equivalent of .state-deep-red), removing the previous state-red styling.",
+        "Step 4 sets the text to \"I love you lokkhi I really do no matter how hard I try I could never show you how much I love you but I hope I manage to show a fraction of it through time and efforts\".",
+        "Step 5 sets the text to \"will you be my valentine\" and then renders the Yes/No options (see REQ-3)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add React state for the step counter and current visual state (default/state-red/state-deep-red), attach a click handler to the interactive shape to advance steps 1–5, and apply conditional Tailwind classes (or mapped classnames) to reproduce the border-radius transitions and style changes per step."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define any minimal reusable utility classes (if needed) to mirror the provided state styling (default glow, state-red highlight, state-deep-red styling) while keeping transitions smooth and matching the provided behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement the branching Yes/No options UI and the scripted misclick flows, preserving all English text exactly as provided.",
+      "acceptanceCriteria": [
+        "At step 5, two buttons appear: \"yes 🗣️🔥\" and \"no 🥀💔\" with distinct styling (yes in pink/red, no in gray).",
+        "Clicking \"yes 🗣️🔥\" updates the shape text to \"yeyyyyy\" and clears the options area.",
+        "Clicking \"no 🥀💔\" updates the shape text to \"are you sure you didn't misclick\" and replaces options with: \"yeah right sure misclicked 🥀💔\" and \"Nuh-uh\".",
+        "Clicking \"yeah right sure misclicked 🥀💔\" resets the flow back to just before the question (equivalent to setting step=4 then advancing once) and shows the question again with the initial Yes/No options.",
+        "Clicking \"Nuh-uh\" updates the shape text to \"come on you misclicked again 🤓☝🏻\" and shows: \"Yeah I did\" and \"No I didn't\".",
+        "Clicking \"Yeah I did\" resets the flow back to just before the question and shows the question again with the initial Yes/No options.",
+        "Clicking \"No I didn't\" updates the shape text to \"ykw no more options\" and shows two buttons both labeled \"yes\"; clicking either sets the shape text to \"yeyyy\" and clears the options area."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the options area conditionally only when the flow reaches the question step, implement the exact branching behaviors for Yes/No and the misclick flows, and ensure all user-facing strings match exactly (including casing and emojis)."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add styling support for the options buttons (distinct yes/no styles, pill shape, hover scale animation) matching the provided behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Embed the provided YouTube background music and implement a React-state-driven sound toggle that pauses/resumes playback and updates the icon.",
+      "acceptanceCriteria": [
+        "The app includes an embedded YouTube player sourced from exactly: https://www.youtube.com/embed/41IaR01vEb0?si=miQ_JsCygzxNeQCI&controls=0&autoplay=1 (additional query params may be added only as required for API control).",
+        "The YouTube player is visually hidden (e.g., 1x1 or off-screen) and does not disrupt layout.",
+        "Clicking the sound toggle pauses the YouTube playback and changes the toggle label to \"🔇\"; clicking again resumes playback and changes the label back to \"🔊\".",
+        "The toggle state is tracked in React state so the UI accurately reflects whether music is playing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a visually-hidden YouTube iframe using the exact embed URL as the base, add only the minimum additional query parameters required for player control, and implement the sound toggle button that uses React state plus postMessage commands to pause/resume playback and swap the toggle label between 🔊 and 🔇."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add minimal CSS (if needed beyond Tailwind utilities) to ensure the embedded player is visually hidden without affecting layout, while keeping the fixed-position sound toggle visible and clickable."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Match the provided visual styling with Tailwind/CSS: Patrick Hand font, sizing, glow/shadows, transitions, hover scale, and background gradient.",
+      "acceptanceCriteria": [
+        "The page uses the 'Patrick Hand' font (loaded via Google Fonts) for the main UI text and buttons.",
+        "The interactive shape is ~300x300, centered text, with a soft pink glow shadow by default and smooth transitions when styles change.",
+        "Buttons have rounded-pill styling and scale up on hover.",
+        "The overall background uses a 3-color diagonal gradient matching the provided hex colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add the Google Fonts link tag for 'Patrick Hand' so the font is available app-wide."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme configuration to include 'Patrick Hand' as a primary font family option for consistent usage across the single-page UI."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Apply global font defaults (using the configured Tailwind font family) and ensure Tailwind base/components/utilities are present; add any small global adjustments needed to match the provided glow/shadow and transition feel."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply Tailwind classes to match the requested visuals: 3-color diagonal gradient background (#0b0c1c, #1a0c2f, #2e0d3f), interactive shape ~300x300 with pink glow shadow and smooth transitions, and pill buttons with hover scale animation."
+        }
+      ]
+    }
+  ]
+}

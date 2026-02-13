@@ -1,0 +1,6 @@
+{
+  "frontend/src/App.tsx": "Main single-page Valentine Confession component with interactive shape, step-based message flow, branching yes/no options logic, and YouTube background music with sound toggle control using React.ReactNode for proper TypeScript typing.",
+  "frontend/src/index.css": "Global styles with Patrick Hand font, dark gradient background, interactive shape styling with state transitions (default/red/deep-red), option button styles, and sound toggle positioning.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with Patrick Hand font family and existing OKLCH color system for consistent theming.",
+  "frontend/index.html": "HTML entry point with Patrick Hand Google Font link and root div for React mounting."
+}

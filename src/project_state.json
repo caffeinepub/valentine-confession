@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Interactive Valentine confession single-page HTML experience with clickable shape progressing through messages, choice buttons (yes/no flow), and background music with a sound toggle.",
+  "architectural_notes": [
+    "Single-page HTML with inline CSS/JS controlling an interactive shape element and options container",
+    "Background music via hidden YouTube iframe embed with play/pause controlled by postMessage and a sound toggle button"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-valentine-confession-ui-in-the-react-frontend-that-reproduces-the-provided-html-layout-full-viewport-centered-interactive-shape-with-dark-gradient-background-an-options-button-area-below-it-and-a-fixed-position-sound-toggle-button-on-the-right-centered-vertically",
+      "title": "Create a single-page Valentine Confession UI in the React frontend that reproduces the provided HTML layout: full-viewport centered interactive shape with dark gradient background, an options button area below it, and a fixed-position sound toggle button on the right centered vertically.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-interactive-click-through-message-flow-and-state-based-styling-exactly-as-in-the-provided-script-each-click-advances-a-step-counter-updates-the-shape-text-and-applies-removes-style-states-default-state-red-state-deep-red-including-border-radius-transitions",
+      "title": "Implement the interactive click-through message flow and state-based styling exactly as in the provided script: each click advances a step counter, updates the shape text, and applies/removes style states (default, state-red, state-deep-red) including border-radius transitions.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-branching-options-ui-and-behavior-exactly-as-in-the-provided-script-for-the-valentine-question-step-including-the-repeated-misclick-flow-and-the-final-forcing-of-two-yes-buttons-ensure-any-user-facing-text-remains-in-english-exactly-as-provided",
+      "title": "Implement the branching options UI and behavior exactly as in the provided script for the Valentine question step, including the repeated 'misclick' flow and the final forcing of two 'yes' buttons; ensure any user-facing text remains in English exactly as provided.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-background-music-using-the-provided-youtube-embed-url-and-implement-the-sound-toggle-behavior-speaker-icon-changes-between-and-so-users-can-pause-resume-playback-from-the-ui",
+      "title": "Add background music using the provided YouTube embed URL and implement the sound toggle behavior (speaker icon changes between 🔊 and 🔇) so users can pause/resume playback from the UI.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-match-the-provided-visual-styling-using-tailwind-or-equivalent-css-in-the-project-including-patrick-hand-font-interactive-shape-sizing-shadows-transitions-and-button-hover-scale-animation",
+      "title": "Match the provided visual styling using Tailwind (or equivalent CSS in the project) including: Patrick Hand font, interactive shape sizing, shadows, transitions, and button hover scale animation.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create/run a Valentine Confession HTML single-page with interactive message flow, yes/no branching options, and background YouTube music with sound toggle",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Valentine Confession",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

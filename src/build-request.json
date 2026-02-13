@@ -1,0 +1,136 @@
+{
+  "kind": "build_request",
+  "title": "Implement Valentine Confession interactive single-page experience in React",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page Valentine Confession UI in the React frontend that reproduces the provided HTML layout: full-viewport centered interactive shape with dark gradient background, an options button area below it, and a fixed-position sound toggle button on the right centered vertically.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "My html is ready just run it, <!DOCTYPE html> ... <div id=\"interactiveShape\">hey lokkhi</div> ... <div id=\"optionContainer\"></div> ... <button id=\"soundToggle\">🔊</button>"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On load, the page fills the viewport and centers the interactive shape horizontally and vertically against a dark multi-stop gradient background.",
+        "The interactive shape initially displays the text \"hey lokkhi\".",
+        "An empty options area is visible below the shape (no buttons until the flow reaches the question step).",
+        "A circular sound toggle button appears fixed on the right side, vertically centered."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the interactive click-through message flow and state-based styling exactly as in the provided script: each click advances a step counter, updates the shape text, and applies/removes style states (default, state-red, state-deep-red) including border-radius transitions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "let step = 0; ... const valentineFlow = () => { step++; ... switch(step){ case 1: ... case 2: ... case 3: ... case 4: ... case 5: ... } }; shape.onclick = valentineFlow;"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each click on the shape advances the flow from step 1 through step 5.",
+        "Step 1 sets the text to \"I've known you for a while as a friend and as a lover and I've been thankful ever since\" and makes the shape rounded-rectangle (border radius ~20px).",
+        "Step 2 sets the text to \"and never have I ever loved and wanted someone more than you nor I ever will, you're the best thing that happened to me and I'll never get tired of saying that\" and applies a brighter red/pink highlight style (equivalent of .state-red).",
+        "Step 3 sets the text to \"I don't know much about valentine I didn't know when to ask I thought I had to ask at 10 February or something lol. I love you so much so my dumbass was waiting for the perfect moment\" and applies a deeper red style and rounded-rectangle (equivalent of .state-deep-red), removing the previous state-red styling.",
+        "Step 4 sets the text to \"I love you lokkhi I really do no matter how hard I try I could never show you how much I love you but I hope I manage to show a fraction of it through time and efforts\".",
+        "Step 5 sets the text to \"will you be my valentine\" and then renders the Yes/No options (see REQ-3)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement the branching options UI and behavior exactly as in the provided script for the Valentine question step, including the repeated 'misclick' flow and the final forcing of two 'yes' buttons; ensure any user-facing text remains in English exactly as provided.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "const showValentineOptions = () => { options.innerHTML = `\n    <button class=\"option-btn btn-yes\">yes 🗣️🔥</button>\n    <button class=\"option-btn btn-no\">no 🥀💔</button>\n  `; ... }"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At step 5, two buttons appear: \"yes 🗣️🔥\" and \"no 🥀💔\" with distinct styling (yes in pink/red, no in gray).",
+        "Clicking \"yes 🗣️🔥\" updates the shape text to \"yeyyyyy\" and clears the options area.",
+        "Clicking \"no 🥀💔\" updates the shape text to \"are you sure you didn't misclick\" and replaces options with: \"yeah right sure misclicked 🥀💔\" and \"Nuh-uh\".",
+        "Clicking \"yeah right sure misclicked 🥀💔\" resets the flow back to just before the question (equivalent to setting step=4 then advancing once) and shows the question again with the initial Yes/No options.",
+        "Clicking \"Nuh-uh\" updates the shape text to \"come on you misclicked again 🤓☝🏻\" and shows: \"Yeah I did\" and \"No I didn't\".",
+        "Clicking \"Yeah I did\" resets the flow back to just before the question and shows the question again with the initial Yes/No options.",
+        "Clicking \"No I didn't\" updates the shape text to \"ykw no more options\" and shows two buttons both labeled \"yes\"; clicking either sets the shape text to \"yeyyy\" and clears the options area."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add background music using the provided YouTube embed URL and implement the sound toggle behavior (speaker icon changes between 🔊 and 🔇) so users can pause/resume playback from the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "<iframe id=\"bgMusic\" ... src=\"https://www.youtube.com/embed/41IaR01vEb0?si=miQ_JsCygzxNeQCI&controls=0&autoplay=1\" ...></iframe>",
+          "soundToggle.onclick = () => { if (musicPlaying) { music.contentWindow.postMessage('{\"event\":\"command\",\"func\":\"pauseVideo\",\"args\":\"\"}', '*'); ... } else { ... playVideo ... } }"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app includes an embedded YouTube player sourced from exactly: https://www.youtube.com/embed/41IaR01vEb0?si=miQ_JsCygzxNeQCI&controls=0&autoplay=1 (additional query params may be added only as required for API control).",
+        "The YouTube player is visually hidden (e.g., 1x1 or off-screen) and does not disrupt layout.",
+        "Clicking the sound toggle pauses the YouTube playback and changes the toggle label to \"🔇\"; clicking again resumes playback and changes the label back to \"🔊\".",
+        "The toggle state is tracked in React state so the UI accurately reflects whether music is playing."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Match the provided visual styling using Tailwind (or equivalent CSS in the project) including: Patrick Hand font, interactive shape sizing, shadows, transitions, and button hover scale animation.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "<link href=\"https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap\" rel=\"stylesheet\">",
+          "background: linear-gradient(135deg, #0b0c1c, #1a0c2f, #2e0d3f);",
+          "transition: all 0.5s ease; box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);",
+          ".option-btn:hover { transform: scale(1.1); }"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page uses the 'Patrick Hand' font (loaded via Google Fonts) for the main UI text and buttons.",
+        "The interactive shape is ~300x300, centered text, with a soft pink glow shadow by default and smooth transitions when styles change.",
+        "Buttons have rounded-pill styling and scale up on hover.",
+        "The overall background uses a 3-color diagonal gradient matching the provided hex colors."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit any files under frontend/src/components/ui or any other immutable paths listed by the platform.",
+    "Keep the implementation as a single-page frontend experience; no backend canister functionality is required for this feature."
+  ],
+  "nonGoals": [
+    "Adding authentication (Internet Identity).",
+    "Persisting choices or progress to the backend.",
+    "Adding additional pages or expanding the story beyond the provided flow."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for any user-facing text."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

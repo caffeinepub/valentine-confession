@@ -1,0 +1,103 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-valentine-confession-ui-in-the-react-frontend-that-reproduces-the-provided-html-layout-full-viewport-centered-interactive-shape-with-dark-gradient-background-an-options-button-area-below-it-and-a-fixed-position-sound-toggle-button-on-the-right-centered-vertically",
+      "featureTitle": "Create a single-page Valentine Confession UI in the React frontend that reproduces the provided HTML layout: full-viewport centered interactive shape with dark gradient background, an options button area below it, and a fixed-position sound toggle button on the right centered vertically.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-interactive-click-through-message-flow-and-state-based-styling-exactly-as-in-the-provided-script-each-click-advances-a-step-counter-updates-the-shape-text-and-applies-removes-style-states-default-state-red-state-deep-red-including-border-radius-transitions",
+      "featureTitle": "Implement the interactive click-through message flow and state-based styling exactly as in the provided script: each click advances a step counter, updates the shape text, and applies/removes style states (default, state-red, state-deep-red) including border-radius transitions.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-branching-options-ui-and-behavior-exactly-as-in-the-provided-script-for-the-valentine-question-step-including-the-repeated-misclick-flow-and-the-final-forcing-of-two-yes-buttons-ensure-any-user-facing-text-remains-in-english-exactly-as-provided",
+      "featureTitle": "Implement the branching options UI and behavior exactly as in the provided script for the Valentine question step, including the repeated 'misclick' flow and the final forcing of two 'yes' buttons; ensure any user-facing text remains in English exactly as provided.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-background-music-using-the-provided-youtube-embed-url-and-implement-the-sound-toggle-behavior-speaker-icon-changes-between-and-so-users-can-pause-resume-playback-from-the-ui",
+      "featureTitle": "Add background music using the provided YouTube embed URL and implement the sound toggle behavior (speaker icon changes between 🔊 and 🔇) so users can pause/resume playback from the UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-match-the-provided-visual-styling-using-tailwind-or-equivalent-css-in-the-project-including-patrick-hand-font-interactive-shape-sizing-shadows-transitions-and-button-hover-scale-animation",
+      "featureTitle": "Match the provided visual styling using Tailwind (or equivalent CSS in the project) including: Patrick Hand font, interactive shape sizing, shadows, transitions, and button hover scale animation.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
